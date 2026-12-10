@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" fill="none">
+  <defs>
+    <linearGradient id="bgCard" x1="0" y1="0" x2="720" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F233D"/>
+      <stop offset="100%" stop-color="#193860"/>
+    </linearGradient>
+    <linearGradient id="cyanGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="720" height="520" rx="28" fill="url(#bgCard)"/>
+  <rect width="720" height="520" rx="28" fill="url(#grid)"/>
+  <circle cx="580" cy="110" r="140" fill="#06B6D4" fill-opacity="0.14"/>
+  <circle cx="130" cy="420" r="150" fill="#2563EB" fill-opacity="0.18"/>
+  <!-- Oscilloscope Card -->
+  <rect x="64" y="64" width="310" height="205" rx="18" fill="#142B4A" stroke="#3B82F6" stroke-opacity="0.35" stroke-width="1.5"/>
+  <rect x="84" y="88" width="195" height="122" rx="10" fill="#0A192F" stroke="#06B6D4" stroke-opacity="0.45"/>
+  <path d="M94 149 Q118 96 142 149 T190 149 T238 149 T270 149" stroke="#06B6D4" stroke-width="3" stroke-linecap="round"/>
+  <path d="M94 162 Q122 135 150 162 T206 162 T262 162" stroke="#60A5FA" stroke-width="2" stroke-opacity="0.7" stroke-dasharray="4 4"/>
+  <circle cx="315" cy="112" r="14" fill="#1E3A5F" stroke="#60A5FA" stroke-width="2"/>
+  <circle cx="315" cy="154" r="14" fill="#1E3A5F" stroke="#06B6D4" stroke-width="2"/>
+  <rect x="296" y="186" width="44" height="16" rx="8" fill="#22C55E" fill-opacity="0.2" stroke="#22C55E"/>
+  <circle cx="306" cy="194" r="3.5" fill="#22C55E"/>
+  <rect x="84" y="226" width="110" height="10" rx="5" fill="#E2E8F0" fill-opacity="0.85"/>
+  <rect x="84" y="244" width="165" height="8" rx="4" fill="#94A3B8" fill-opacity="0.5"/>
+  <!-- Microscope Card -->
+  <rect x="404" y="92" width="252" height="260" rx="18" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.16"/>
+  <g transform="translate(468,125)">
+    <rect x="26" y="138" width="76" height="12" rx="6" fill="#E2E8F0"/>
+    <path d="M84 138 C108 118 108 66 78 44" stroke="#93C5FD" stroke-width="12" stroke-linecap="round"/>
+    <rect x="50" y="18" width="24" height="58" rx="6" transform="rotate(20 62 47)" fill="url(#cyanGlow)"/>
+    <rect x="42" y="74" width="22" height="16" rx="4" transform="rotate(20 53 82)" fill="#E2E8F0"/>
+    <rect x="28" y="108" width="54" height="8" rx="4" fill="#06B6D4"/>
+    <circle cx="88" cy="116" r="9" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+  </g>
+  <rect x="428" y="302" width="120" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.9"/>
+  <rect x="428" y="320" width="84" height="8" rx="4" fill="#06B6D4" fill-opacity="0.85"/>
+  <!-- Booking Status Floating Widget -->
+  <rect x="98" y="305" width="286" height="150" rx="18" fill="#FFFFFF"/>
+  <rect x="118" y="326" width="44" height="44" rx="12" fill="#EFF6FF"/>
+  <path d="M132 348L138 354L150 342" stroke="#2563EB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="174" y="330" width="145" height="12" rx="6" fill="#142B4A"/>
+  <rect x="174" y="350" width="102" height="9" rx="4.5" fill="#64748B" fill-opacity="0.6"/>
+  <rect x="118" y="388" width="246" height="1" fill="#E2E8F0"/>
+  <rect x="118" y="405" width="96" height="28" rx="14" fill="#DCFCE7"/>
+  <text x="136" y="423" fill="#15803D" font-family="Inter, sans-serif" font-size="12" font-weight="700">Available</text>
+  <rect x="228" y="405" width="136" height="28" rx="10" fill="url(#cyanGlow)"/>
+  <text x="256" y="423" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" font-weight="600">Instant Book</text>
+  <!-- Bottom Right Microcontroller Chip -->
+  <rect x="416" y="378" width="240" height="82" rx="16" fill="#142B4A" stroke="#06B6D4" stroke-opacity="0.4"/>
+  <rect x="436" y="396" width="46" height="46" rx="10" fill="#0F172A" stroke="#06B6D4" stroke-width="2"/>
+  <rect x="448" y="408" width="22" height="22" rx="4" fill="#2563EB"/>
+  <rect x="498" y="404" width="124" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.9"/>
+  <rect x="498" y="424" width="92" height="8" rx="4" fill="#94A3B8" fill-opacity="0.7"/>
+</svg>
