@@ -1,13 +1,17 @@
 import React from 'react';
-import { Calendar, MapPin, XCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { AlertTriangle, Calendar, MapPin, Wrench, XCircle } from 'lucide-react';
 import StatusBadge from './StatusBadge';
-import { formatDate } from '../lib/constants';
+import { formatDate, formatINR } from '../lib/constants';
+import { calculateBookingOverdue } from '../services/fineService';
 
-export default function BookingCard({ booking, onCancel, cancellingId }) {
+export default function BookingCard({ booking, finePerDay = 20, onCancel, cancellingId }) {
   const canCancel = booking.status === 'Pending';
+  const canReportDamage = ['Borrowed', 'Overdue', 'Returned'].includes(booking.status);
+  const { overdueDays, fineAmount, isOverdue } = calculateBookingOverdue(booking, finePerDay);
 
   return (
-    <div className="booking-card fade-in">
+    <div className="booking-card">
       <div className="booking-card-left">
         <img
           src={booking.equipment?.image_url || '/images/components-kit.svg'}
@@ -59,6 +63,28 @@ export default function BookingCard({ booking, onCancel, cancellingId }) {
             <strong>Purpose:</strong> {booking.purpose}
           </p>
 
+          {(isOverdue || fineAmount > 0) && (
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                marginTop: '6px',
+                padding: '4px 10px',
+                borderRadius: '8px',
+                background: 'var(--danger-bg)',
+                color: 'var(--danger-text)',
+                fontSize: '0.8rem',
+                fontWeight: 700,
+              }}
+            >
+              <AlertTriangle size={14} />
+              <span>
+                {overdueDays} overdue day{overdueDays === 1 ? '' : 's'} • Late Fine: {formatINR(fineAmount)}
+              </span>
+            </div>
+          )}
+
           {booking.admin_notes && (
             <p style={{ fontSize: '0.82rem', color: 'var(--royal)', marginTop: '4px' }}>
               <strong>Lab Note:</strong> {booking.admin_notes}
@@ -80,6 +106,16 @@ export default function BookingCard({ booking, onCancel, cancellingId }) {
             <XCircle size={14} />
             {cancellingId === booking.id ? 'Cancelling...' : 'Cancel Request'}
           </button>
+        )}
+
+        {canReportDamage && (
+          <Link
+            to={`/damage-reports?bookingId=${booking.id}&equipmentId=${booking.equipment_id}`}
+            className="btn btn-secondary btn-sm"
+          >
+            <Wrench size={14} />
+            Report Damage
+          </Link>
         )}
       </div>
     </div>

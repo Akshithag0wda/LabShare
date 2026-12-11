@@ -19,13 +19,15 @@ import {
   syncOverdueAndReminders,
   updateBookingStatus,
 } from '../services/bookingService';
+import { calculateBookingOverdue, DEFAULT_FINE_PER_DAY, getFinePerDay } from '../services/fineService';
 import { subscribeToTable } from '../lib/realtime';
-import { BOOKING_STATUSES, DEPARTMENTS, formatDate } from '../lib/constants';
+import { BOOKING_STATUSES, DEPARTMENTS, formatDate, formatINR } from '../lib/constants';
 
 export default function ManageBookings() {
   const { user, isSupabaseConfigured } = useAuth();
   const [departments, setDepartments] = useState(DEPARTMENTS);
   const [bookings, setBookings] = useState([]);
+  const [finePerDay, setFinePerDay] = useState(DEFAULT_FINE_PER_DAY);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [deptFilter, setDeptFilter] = useState('all');
@@ -52,12 +54,16 @@ export default function ManageBookings() {
     setError('');
     try {
       await syncOverdueAndReminders();
-      const data = await getAllBookings({
-        search,
-        status: statusFilter,
-        department: deptFilter,
-      });
+      const [data, rate] = await Promise.all([
+        getAllBookings({
+          search,
+          status: statusFilter,
+          department: deptFilter,
+        }),
+        getFinePerDay().catch(() => DEFAULT_FINE_PER_DAY),
+      ]);
       setBookings(data);
+      setFinePerDay(rate);
     } catch (err) {
       setError(err.message || 'Failed to load bookings.');
     } finally {
@@ -218,6 +224,15 @@ export default function ManageBookings() {
                           Returned: {formatDate(b.actual_return_date)}
                         </div>
                       )}
+                      {(() => {
+                        const { overdueDays, fineAmount } = calculateBookingOverdue(b, finePerDay);
+                        if (overdueDays <= 0 && fineAmount <= 0) return null;
+                        return (
+                          <div style={{ fontSize: '0.78rem', color: 'var(--danger-text)', fontWeight: 700, marginTop: '2px' }}>
+                            {overdueDays}d overdue • Fine: {formatINR(fineAmount)}
+                          </div>
+                        );
+                      })()}
                     </td>
                     <td style={{ maxWidth: '220px' }}>{b.purpose}</td>
                     <td>

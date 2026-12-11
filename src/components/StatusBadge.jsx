@@ -14,6 +14,15 @@ const STATUS_MAP = {
   Rejected: { label: 'Rejected', cls: 'status-red' },
   Cancelled: { label: 'Cancelled', cls: 'status-gray' },
   Overdue: { label: 'Overdue', cls: 'status-red' },
+
+  // Damage report statuses
+  'Pending Review': { label: 'Pending Review', cls: 'status-orange' },
+  'Under Inspection': { label: 'Under Inspection', cls: 'status-blue' },
+  Resolved: { label: 'Resolved', cls: 'status-green' },
+
+  // Payment statuses
+  Paid: { label: 'Paid', cls: 'status-green' },
+  Waived: { label: 'Waived', cls: 'status-gray' },
 };
 
 export default function StatusBadge({ status, label }) {

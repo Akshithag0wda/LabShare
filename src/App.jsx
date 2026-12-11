@@ -14,11 +14,15 @@ import EquipmentDetails from './pages/EquipmentDetails';
 import StudentDashboard from './pages/StudentDashboard';
 import BookingPage from './pages/BookingPage';
 import MyBookings from './pages/MyBookings';
+import DamageReports from './pages/DamageReports';
+import MyPayments from './pages/MyPayments';
 import Notifications from './pages/Notifications';
 import Profile from './pages/Profile';
 import AdminDashboard from './pages/AdminDashboard';
 import ManageEquipment from './pages/ManageEquipment';
 import ManageBookings from './pages/ManageBookings';
+import ManageDamageReports from './pages/ManageDamageReports';
+import ManagePayments from './pages/ManagePayments';
 import ManageStudents from './pages/ManageStudents';
 import Reports from './pages/Reports';
 
@@ -63,6 +67,22 @@ export default function App() {
             }
           />
           <Route
+            path="/damage-reports"
+            element={
+              <ProtectedRoute>
+                <DamageReports />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/payments"
+            element={
+              <ProtectedRoute>
+                <MyPayments />
+              </ProtectedRoute>
+            }
+          />
+          <Route
             path="/notifications"
             element={
               <ProtectedRoute>
@@ -101,6 +121,22 @@ export default function App() {
             element={
               <ProtectedRoute requireAdmin>
                 <ManageBookings />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/damage-reports"
+            element={
+              <ProtectedRoute requireAdmin>
+                <ManageDamageReports />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/payments"
+            element={
+              <ProtectedRoute requireAdmin>
+                <ManagePayments />
               </ProtectedRoute>
             }
           />

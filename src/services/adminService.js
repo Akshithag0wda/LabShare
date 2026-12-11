@@ -3,10 +3,12 @@ import { requireSupabase } from '../lib/supabase';
 export async function getAdminStats() {
   const client = requireSupabase();
 
-  const [eqRes, bookingsRes, studentsRes] = await Promise.all([
+  const [eqRes, bookingsRes, studentsRes, damageRes, paymentsRes] = await Promise.all([
     client.from('equipment').select('id, status, total_quantity, available_quantity'),
-    client.from('bookings').select('id, status'),
+    client.from('bookings').select('id, status, expected_return_date, fine_per_day, overdue_days, fine_amount'),
     client.from('profiles').select('id', { count: 'exact', head: true }).eq('role', 'student'),
+    client.from('damage_reports').select('id, status'),
+    client.from('payments').select('id, charge_type, amount, status'),
   ]);
 
   if (eqRes.error) throw new Error(eqRes.error.message);
@@ -15,6 +17,15 @@ export async function getAdminStats() {
 
   const equipment = eqRes.data || [];
   const bookings = bookingsRes.data || [];
+  const damageReports = damageRes.error ? [] : damageRes.data || [];
+  const payments = paymentsRes.error ? [] : paymentsRes.data || [];
+  const migrationRequired = Boolean(damageRes.error || paymentsRes.error);
+
+  const pendingPayments = payments.filter((p) => p.status === 'Pending');
+  const paidPayments = payments.filter((p) => p.status === 'Paid');
+  const pendingLateFines = pendingPayments
+    .filter((p) => p.charge_type === 'late_fine')
+    .reduce((sum, p) => sum + Number(p.amount || 0), 0);
 
   return {
     totalEquipment: equipment.length,
@@ -23,6 +34,14 @@ export async function getAdminStats() {
     pendingRequests: bookings.filter((b) => b.status === 'Pending').length,
     totalStudents: studentsRes.count || 0,
     overdueEquipment: bookings.filter((b) => b.status === 'Overdue').length,
+    totalPendingFines: pendingLateFines,
+    pendingDamageReports: damageReports.filter((r) =>
+      ['Pending Review', 'Under Inspection'].includes(r.status)
+    ).length,
+    pendingPaymentsCount: pendingPayments.length,
+    pendingPaymentsTotal: pendingPayments.reduce((sum, p) => sum + Number(p.amount || 0), 0),
+    totalCollectedPayments: paidPayments.reduce((sum, p) => sum + Number(p.amount || 0), 0),
+    migrationRequired,
   };
 }
 

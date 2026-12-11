@@ -38,6 +38,25 @@ export const BOOKING_STATUSES = [
   'Overdue',
 ];
 
+export const DAMAGE_REPORT_STATUSES = [
+  'Pending Review',
+  'Under Inspection',
+  'Approved',
+  'Rejected',
+  'Resolved',
+];
+
+export const PAYMENT_STATUSES = ['Pending', 'Paid', 'Waived'];
+
+export function formatINR(amount) {
+  const num = Number(amount || 0);
+  if (Number.isNaN(num)) return '₹0';
+  return `₹${num.toLocaleString('en-IN', {
+    minimumFractionDigits: num % 1 === 0 ? 0 : 2,
+    maximumFractionDigits: 2,
+  })}`;
+}
+
 export function formatDate(dateStr) {
   if (!dateStr) return '—';
   const d = new Date(dateStr);

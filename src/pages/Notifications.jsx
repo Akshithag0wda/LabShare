@@ -27,13 +27,18 @@ function getNotificationIcon(type) {
       return { Icon: CheckCircle2, color: '#16A34A', bg: '#DCFCE7' };
     case 'booking_rejected':
     case 'overdue_reminder':
+    case 'late_fine_assessed':
+    case 'damage_charge_approved':
       return { Icon: AlertTriangle, color: '#DC2626', bg: '#FEE2E2' };
     case 'booking_cancelled':
       return { Icon: XCircle, color: '#64748B', bg: '#E2E8F0' };
     case 'upcoming_return':
     case 'return_due_today':
+    case 'damage_report_submitted':
+    case 'damage_report_updated':
       return { Icon: Clock, color: '#EA580C', bg: '#FFEDD5' };
     case 'booking_borrowed':
+    case 'payment_updated':
       return { Icon: PackageCheck, color: '#0891B2', bg: '#ECFEFF' };
     default:
       return { Icon: Bell, color: '#2563EB', bg: '#EFF6FF' };

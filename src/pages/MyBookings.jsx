@@ -5,13 +5,15 @@ import DashboardLayout from '../components/DashboardLayout';
 import BookingCard from '../components/BookingCard';
 import ConfirmModal from '../components/ConfirmModal';
 import { useAuth } from '../context/AuthContext';
-import { cancelBooking, getMyBookings } from '../services/bookingService';
+import { cancelBooking, getMyBookings, syncOverdueAndReminders } from '../services/bookingService';
+import { DEFAULT_FINE_PER_DAY, getFinePerDay } from '../services/fineService';
 import { subscribeToTable } from '../lib/realtime';
 import { BOOKING_STATUSES } from '../lib/constants';
 
 export default function MyBookings() {
   const { user, isSupabaseConfigured } = useAuth();
   const [bookings, setBookings] = useState([]);
+  const [finePerDay, setFinePerDay] = useState(DEFAULT_FINE_PER_DAY);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [loading, setLoading] = useState(true);
@@ -28,8 +30,13 @@ export default function MyBookings() {
     setLoading(true);
     setError('');
     try {
-      const data = await getMyBookings(user.id, { search, status: statusFilter });
+      await syncOverdueAndReminders();
+      const [data, rate] = await Promise.all([
+        getMyBookings(user.id, { search, status: statusFilter }),
+        getFinePerDay().catch(() => DEFAULT_FINE_PER_DAY),
+      ]);
       setBookings(data);
+      setFinePerDay(rate);
     } catch (err) {
       setError(err.message || 'Failed to load your bookings.');
     } finally {
@@ -155,6 +162,7 @@ export default function MyBookings() {
             <BookingCard
               key={booking.id}
               booking={booking}
+              finePerDay={finePerDay}
               onCancel={handleRequestCancel}
               cancellingId={cancellingId}
             />
